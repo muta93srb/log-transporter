@@ -64,6 +64,7 @@ for (const lang of LANGS) {
   if (lang.file === 'sr-cyrl') {
     t = Object.fromEntries(Object.entries(t).map(([k, s]) => [k, cyr(s)]));
     c.street = cyr(c.street); c.city = cyr(c.city);
+    c.production = { ...c.production, place: cyr(c.production.place) };
   }
   await mkdir(`${OUT}/${lang.path}`, { recursive: true });
   await writeFile(`${OUT}/${lang.path}index.html`, page({ t, lang, langs: LANGS, cfg: c, images, logo, icons, v }));

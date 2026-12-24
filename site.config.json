@@ -8,7 +8,7 @@
   "street": "Karađorđeva 43",
   "postcode": "16000",
   "city": "Leskovac",
-  "production": { "lat": "43.002660", "lng": "21.975957" },
+  "production": { "place": "Bratmilovce", "lat": "43.002660", "lng": "21.975957" },
   "owner": "Nenad Petrović PR LOG Transporter",
   "pib": "107433812",
   "mb": "62740477"

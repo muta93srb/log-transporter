@@ -139,7 +139,7 @@ ${langs.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${cfg.url}$
     <a class="big" href="${links.call}">${phone}</a>
     ${quick('quick')}
     <address>
-      <div><h3>${t.prod}</h3><p>${cfg.production.lat}, ${cfg.production.lng}</p><a href="${esc(mapProd)}" rel="noopener" aria-label="${esc(`${t.map}: ${t.prod}`)}">${t.map}</a></div>
+      <div><h3>${t.prod}</h3><p>${cfg.production.place}, ${cfg.city}, ${t.country}</p><a href="${esc(mapProd)}" rel="noopener" aria-label="${esc(`${t.map}: ${t.prod}`)}">${t.map}</a></div>
       <div><h3>${t.office}</h3><p>${cfg.street}, ${cfg.postcode} ${cfg.city}, ${t.country}</p><a href="${esc(map)}" rel="noopener" aria-label="${esc(`${t.map}: ${t.office}`)}">${t.map}</a></div>
       <div class="online"><a href="${links.email}">${cfg.email}</a><a href="${cfg.facebook}" rel="noopener">Facebook</a></div>
     </address>

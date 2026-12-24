@@ -22,7 +22,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && langs.op
 
 /* Opening sequence: each scroll or swipe down plays one whole step, and further ones wait until it ends.
    Scrolling up, a key press or a click hands control back at once. */
-const CUT_MS = 7000, STACK_MS = 2800; // how long sawing and stacking take
+const CUT_MS = 5000, STACK_MS = 2000; // how long sawing and stacking take
 let glide = null, restUntil = 0;
 const calcTop = () => $('#calc').getBoundingClientRect().top + scrollY - top.offsetHeight;
 const release = () => { glide?.abort(); glide = null; };

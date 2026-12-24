@@ -56,6 +56,15 @@ await build({ entryPoints: ['src/main.js'], bundle: true, minify: true, splittin
 const logo = (await readFile('src/logo.svg', 'utf8')).trim();
 await writeFile(`${OUT}/favicon.svg`, logo.replace('viewBox="380 118 966 740"', 'xmlns="http://www.w3.org/2000/svg" viewBox="320 -55 1086 1086"')
   .replace('fill="currentColor"', 'fill="#f6e3b4"').replace('><path', '><circle cx="863" cy="488" r="543" fill="#0d4a40"/><path'));
+// Logo icons: round for browser tabs and Google, full square for phone home screens (phones round the corners themselves).
+const round = Buffer.from(await readFile(`${OUT}/favicon.svg`, 'utf8'));
+const square = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><rect width="1000" height="1000" fill="#0d4a40"/>${logo.replace('<svg ', '<svg x="170" y="247" width="660" height="506" ').replaceAll('currentColor', '#f6e3b4')}</svg>`);
+await sharp(round, { density: 300 }).resize(96).png().toFile(`${OUT}/favicon-96.png`);
+for (const s of [180, 192, 512]) await sharp(square, { density: 300 }).resize(s).png().toFile(`${OUT}/icon-${s}.png`);
+await writeFile(`${OUT}/site.webmanifest`, JSON.stringify({
+  name: 'LOG Transporter Leskovac', short_name: 'LOG Transporter', start_url: './', display: 'browser', theme_color: '#0d4a40', background_color: '#0d4a40',
+  icons: [192, 512].map((s) => ({ src: `icon-${s}.png`, sizes: `${s}x${s}`, type: 'image/png', purpose: 'any maskable' })),
+}));
 const icons = { whatsapp: siWhatsapp.path, viber: siViber.path, facebook: siFacebook.path };
 const v = Date.now().toString(36);
 for (const lang of LANGS) {

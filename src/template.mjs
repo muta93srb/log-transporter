@@ -34,7 +34,7 @@ export function page({ t, lang, langs, cfg, images, logo, icons, v }) {
   const field = (id, label, unit, min, max, step, val) => `<div class="field"><label for="${id}">${label}</label><input type="range" id="${id}-r" min="${min}" max="${max}" step="${step}" value="${val}" aria-label="${esc(label)}"><span class="num"><input type="number" inputmode="decimal" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}">${unit ? `<span>${unit}</span>` : ''}</span></div>`;
   const ld = {
     '@context': 'https://schema.org', '@type': 'LocalBusiness', name: 'LOG Transporter Leskovac', legalName: cfg.owner, description: t.desc,
-    url: cfg.url + lang.path, image: cfg.url + 'img/share.png', telephone: cfg.phone, email: cfg.email, foundingDate: '2012-02-07', taxID: cfg.pib,
+    url: cfg.url + lang.path, image: cfg.url + 'img/share.png', logo: cfg.url + 'icon-512.png', telephone: cfg.phone, email: cfg.email, foundingDate: '2012-02-07', taxID: cfg.pib,
     address: { '@type': 'PostalAddress', streetAddress: cfg.street, postalCode: cfg.postcode, addressLocality: cfg.city, addressCountry: 'RS' }, sameAs: [cfg.facebook],
     location: { '@type': 'Place', name: `LOG Transporter, ${t.prod}`, geo: { '@type': 'GeoCoordinates', latitude: +cfg.production.lat, longitude: +cfg.production.lng } },
   };
@@ -60,6 +60,11 @@ ${langs.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${cfg.url}$
 <meta property="og:image:alt" content="LOG Transporter Leskovac">
 <meta property="og:site_name" content="LOG Transporter Leskovac">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${cfg.url}img/share.png">
+<meta name="twitter:image:alt" content="LOG Transporter Leskovac">
+<link rel="icon" href="${up}favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="${up}icon-180.png">
+<link rel="manifest" href="${up}site.webmanifest">
 <link rel="icon" href="${up}favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${up}assets/style.css?v=${v}">
 <script>document.documentElement.classList.add('js')</script>

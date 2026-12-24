@@ -163,3 +163,4 @@ footer svg{width:5rem}
 }
 @media (max-width:360px){.quick a{padding:.8rem;gap:.55rem;font-size:1rem}.bar a{font-size:.68rem}.big{font-size:3.05rem}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (min-width:900px){.say0 p{max-width:min(27em,36vw)}}

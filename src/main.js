@@ -20,23 +20,54 @@ restore();
 for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, () => { place = null; }, { passive: true, once: true });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && langs.open) { langs.open = false; $('summary', langs).focus(); } });
 
-/* The hero button scrolls slowly so the whole sawing sequence plays; any input takes over */
-$('.say0 .btn').addEventListener('click', (e) => {
-  if (still || !root.classList.contains('gl')) return;
-  e.preventDefault();
-  const from = scrollY, to = $('#calc').getBoundingClientRect().top + from - top.offsetHeight;
-  const total = 7500 * (to - from) / hero.offsetHeight, stop = new AbortController();
-  for (const ev of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(ev, () => stop.abort(), { passive: true, signal: stop.signal });
+/* Opening sequence: each scroll or swipe down plays one whole step, and further ones wait until it ends.
+   Scrolling up, a key press or a click hands control back at once. */
+let glide = null, restUntil = 0;
+const calcTop = () => $('#calc').getBoundingClientRect().top + scrollY - top.offsetHeight;
+const release = () => { glide?.abort(); glide = null; };
+const guided = () => !still && root.classList.contains('gl') && !langs.open && !$('.box').open && (visualViewport?.scale ?? 1) < 1.05;
+function glideTo(to, total, done) {
+  release();
+  const mine = glide = new AbortController(), from = scrollY, a = 0.12; // short ramps, steady in between
   let t0;
   const step = (ms) => {
-    if (stop.signal.aborted) return;
+    if (mine.signal.aborted) return;
     t0 ??= ms;
-    const t = Math.min(1, (ms - t0) / total), a = 0.12; // short ramps, steady in between
+    const t = Math.min(1, (ms - t0) / total);
     const y = t < a ? t * t / (2 * a) : t > 1 - a ? 1 - a - (1 - t) ** 2 / (2 * a) : t - a / 2;
     scrollTo({ top: from + (to - from) * y / (1 - a), behavior: 'instant' });
-    if (t < 1) requestAnimationFrame(step); else { stop.abort(); history.pushState(null, '', '#calc'); }
+    if (t < 1) requestAnimationFrame(step); else { glide = null; restUntil = performance.now() + 450; done?.(); }
   };
   requestAnimationFrame(step);
+}
+// Returns true when the page handles this downward scroll itself.
+function advance() {
+  if (glide || performance.now() < restUntil) return true;
+  const range = hero.offsetHeight - innerHeight;
+  const stops = [[0, 0, 0], [range * 0.69, 3400], [range, 2000], [calcTop(), 900]];
+  const n = stops.findIndex(([y], i) => i && y > scrollY + 4);
+  if (n < 0) return false;
+  const part = (stops[n][0] - scrollY) / (stops[n][0] - stops[n - 1][0]);
+  glideTo(stops[n][0], Math.max(600, stops[n][1] * part));
+  return true;
+}
+addEventListener('wheel', (e) => {
+  if (e.ctrlKey || !guided() || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+  if (e.deltaY < 0) release(); else if (e.deltaY > 0 && advance()) e.preventDefault();
+}, { passive: false });
+let touchY = 0;
+addEventListener('touchstart', (e) => { touchY = e.touches[0].clientY; }, { passive: true });
+addEventListener('touchmove', (e) => {
+  if (e.touches.length > 1 || !e.cancelable || !guided()) return;
+  const d = touchY - e.touches[0].clientY;
+  if (d < 0) release(); else if (d > 0 && advance()) e.preventDefault();
+}, { passive: false });
+addEventListener('keydown', release);
+document.addEventListener('click', release, true);
+$('.say0 .btn').addEventListener('click', (e) => {
+  if (!guided()) return;
+  e.preventDefault();
+  glideTo(calcTop(), 7500 * (calcTop() - scrollY) / hero.offsetHeight, () => history.pushState(null, '', '#calc'));
 });
 
 /* Services: a stack of planks, one pulled open at a time */

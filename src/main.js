@@ -22,7 +22,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && langs.op
 
 /* Opening sequence: each scroll or swipe down plays one whole step, and further ones wait until it ends.
    Scrolling up, a key press or a click hands control back at once. */
-const PACE = matchMedia('(hover: hover) and (pointer: fine)').matches ? 1.4 : 1; // computers play it 40% faster than phones
+const PACE = matchMedia('(pointer: coarse)').matches ? 1 : 1.4; // computers play it 40% faster than phones
 const CUT_MS = 4000 / PACE, STACK_MS = 1600 / PACE, LEAVE_MS = 900 / PACE; // how long sawing and stacking take
 let glide = null, restUntil = 0;
 const calcTop = () => $('#calc').getBoundingClientRect().top + scrollY - top.offsetHeight;
@@ -38,31 +38,37 @@ function glideTo(to, total, done) {
     const t = Math.min(1, (ms - t0) / total);
     const y = t < a ? t * t / (2 * a) : t > 1 - a ? 1 - a - (1 - t) ** 2 / (2 * a) : t - a / 2;
     scrollTo({ top: from + (to - from) * y / (1 - a), behavior: 'instant' });
-    if (t < 1) requestAnimationFrame(step); else { glide = null; restUntil = performance.now() + 450 / PACE; done?.(); }
+    if (t < 1) requestAnimationFrame(step); else { glide = null; restUntil = performance.now() + 500; done?.(); }
   };
   requestAnimationFrame(step);
 }
-// Returns true when the page handles this downward scroll itself.
-function advance(done) {
+// Returns true when the page handles this downward scroll itself. One scroll plays one step:
+// `fresh` is false while the same spin or swipe that started the last step is still going.
+function advance(done, fresh = true) {
   if (glide || performance.now() < restUntil) return true;
   const range = hero.offsetHeight - innerHeight;
   const stops = [[0, 0, 0], [range * 0.69, CUT_MS], [range, STACK_MS], [calcTop(), LEAVE_MS]];
   const n = stops.findIndex(([y], i) => i && y > scrollY + 4);
   if (n < 0) return false;
+  if (!fresh) return true;
   const part = (stops[n][0] - scrollY) / (stops[n][0] - stops[n - 1][0]);
   glideTo(stops[n][0], Math.max(600, stops[n][1] * part), done);
   return true;
 }
+let lastWheel = 0;
 addEventListener('wheel', (e) => {
+  // A new scroll starts after a short pause; after 1.5 s of waiting any scroll counts, so nobody gets stuck.
+  const now = performance.now(), fresh = now - lastWheel > 160 || now > restUntil + 1500;
+  lastWheel = now;
   if (e.ctrlKey || !guided() || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-  if (e.deltaY < 0) release(); else if (e.deltaY > 0 && advance()) e.preventDefault();
+  if (e.deltaY < 0) release(); else if (e.deltaY > 0 && advance(undefined, fresh)) e.preventDefault();
 }, { passive: false });
-let touchY = 0;
-addEventListener('touchstart', (e) => { touchY = e.touches[0].clientY; }, { passive: true });
+let touchY = 0, newSwipe = false;
+addEventListener('touchstart', (e) => { touchY = e.touches[0].clientY; newSwipe = !glide; }, { passive: true });
 addEventListener('touchmove', (e) => {
   if (e.touches.length > 1 || !e.cancelable || !guided()) return;
   const d = touchY - e.touches[0].clientY;
-  if (d < 0) release(); else if (d > 0 && advance()) e.preventDefault();
+  if (d < 0) release(); else if (d > 0 && advance(undefined, newSwipe)) { newSwipe = false; e.preventDefault(); }
 }, { passive: false });
 addEventListener('keydown', release);
 document.addEventListener('click', release, true);

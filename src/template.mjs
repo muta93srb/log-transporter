@@ -20,6 +20,7 @@ export function page({ t, lang, langs, cfg, images, logo, icons, v }) {
     sms: `sms:${cfg.phone}`, email: `mailto:${cfg.email}`,
   };
   const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Karađorđeva 43, 16000 Leskovac, Serbia')}`;
+  const mapProd = `https://www.google.com/maps/search/?api=1&query=${cfg.production.lat}%2C${cfg.production.lng}`;
   const quick = (cls) => `<ul class="${cls}">
       <li><a href="${links.call}">${icon('phone')}<span>${t.call}</span></a></li>
       <li><a href="${links.whatsapp}" rel="noopener">${icon('whatsapp')}<span>WhatsApp</span></a></li>
@@ -35,6 +36,7 @@ export function page({ t, lang, langs, cfg, images, logo, icons, v }) {
     '@context': 'https://schema.org', '@type': 'LocalBusiness', name: 'LOG Transporter Leskovac', legalName: cfg.owner, description: t.desc,
     url: cfg.url + lang.path, image: cfg.url + 'img/og.jpg', telephone: cfg.phone, email: cfg.email, foundingDate: '2012-02-07', taxID: cfg.pib,
     address: { '@type': 'PostalAddress', streetAddress: cfg.street, postalCode: cfg.postcode, addressLocality: cfg.city, addressCountry: 'RS' }, sameAs: [cfg.facebook],
+    location: { '@type': 'Place', name: `LOG Transporter, ${t.prod}`, geo: { '@type': 'GeoCoordinates', latitude: +cfg.production.lat, longitude: +cfg.production.lng } },
   };
   return `<!doctype html>
 <html lang="${lang.code}">
@@ -136,7 +138,11 @@ ${langs.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${cfg.url}$
     <p>${t.k_p}</p>
     <a class="big" href="${links.call}">${phone}</a>
     ${quick('quick')}
-    <address><a href="${links.email}">${cfg.email}</a><span>${cfg.street}, ${cfg.postcode} ${cfg.city}, ${t.country}</span><a href="${esc(map)}" rel="noopener">${t.map}</a><a href="${cfg.facebook}" rel="noopener">Facebook</a></address>
+    <address>
+      <div><h3>${t.prod}</h3><p>${cfg.production.lat}, ${cfg.production.lng}</p><a href="${esc(mapProd)}" rel="noopener" aria-label="${esc(`${t.map}: ${t.prod}`)}">${t.map}</a></div>
+      <div><h3>${t.office}</h3><p>${cfg.street}, ${cfg.postcode} ${cfg.city}, ${t.country}</p><a href="${esc(map)}" rel="noopener" aria-label="${esc(`${t.map}: ${t.office}`)}">${t.map}</a></div>
+      <div class="online"><a href="${links.email}">${cfg.email}</a><a href="${cfg.facebook}" rel="noopener">Facebook</a></div>
+    </address>
   </section>
 </main>
 <footer>${logo}<p>${cfg.owner}<br>PIB ${cfg.pib}, MB ${cfg.mb}</p></footer>

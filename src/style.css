@@ -122,7 +122,10 @@ position:relative;background:var(--tarp)}
 .quick{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
 .quick a{display:flex;align-items:center;gap:.8rem;min-height:4.4rem;padding:1rem 1.3rem;background:var(--tarp-deep);text-decoration:none;font-weight:700;border-radius:3px;transition:background .2s,color .2s}
 .quick a:hover{background:var(--sap);color:var(--bark)}.quick .i{width:1.7em;height:1.7em}
-address{display:flex;flex-wrap:wrap;gap:.6rem 2.2rem;font-style:normal;margin-top:2.4rem}
+address{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:2rem 3rem;font-style:normal;margin-top:3rem}
+address h3{font-size:2rem;margin-bottom:.5rem}
+address a{display:inline-block;padding:.45rem 0}
+.online{display:flex;flex-direction:column;align-items:flex-start}
 address a{text-underline-offset:.25em}
 footer{display:flex;align-items:center;gap:1.4rem;background:var(--tarp-deep);color:#cfe5dc;padding:2rem var(--pad);font-size:.95rem}
 footer svg{width:5rem}
@@ -156,6 +159,7 @@ footer svg{width:5rem}
  .plank p,.plank.open p{max-height:none;opacity:1;visibility:visible;margin:.5rem 0 .6rem}
  .plank button{pointer-events:none}
  .wall a{flex-basis:calc(var(--r)*9.5rem)}
+ address{grid-template-columns:1fr}
  .quick{grid-template-columns:1fr 1fr}.quick li:first-child{grid-column:1/-1}
  .bar{position:fixed;z-index:15;inset:auto 0 0;display:grid;grid-template-columns:repeat(5,1fr);background:var(--tarp-deep);color:#fff;padding-bottom:env(safe-area-inset-bottom)}
  .bar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;height:4.2rem;text-decoration:none;font-size:.8rem;font-weight:600;white-space:nowrap}

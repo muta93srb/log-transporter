@@ -9,7 +9,7 @@ Static website in 12 languages. The finished site is in `docs/`, ready for GitHu
 
 | To change | Edit |
 | --- | --- |
-| Phone, email, address, site URL | `site.config.json` |
+| Phone, email, office address, production coordinates, site URL | `site.config.json` |
 | Text | `i18n/*.json` (Serbian Cyrillic is generated from `sr.json`) |
 | Photos | replace a file in `photos/`, keeping its name |
 | Sizes offered in the calculator | `presets` and `field(...)` in `src/template.mjs` |

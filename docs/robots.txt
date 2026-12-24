@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://muta93srb.github.io/log-transporter/sitemap.xml

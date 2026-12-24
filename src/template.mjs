@@ -34,7 +34,7 @@ export function page({ t, lang, langs, cfg, images, logo, icons, v }) {
   const field = (id, label, unit, min, max, step, val) => `<div class="field"><label for="${id}">${label}</label><input type="range" id="${id}-r" min="${min}" max="${max}" step="${step}" value="${val}" aria-label="${esc(label)}"><span class="num"><input type="number" inputmode="decimal" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}">${unit ? `<span>${unit}</span>` : ''}</span></div>`;
   const ld = {
     '@context': 'https://schema.org', '@type': 'LocalBusiness', name: 'LOG Transporter Leskovac', legalName: cfg.owner, description: t.desc,
-    url: cfg.url + lang.path, image: cfg.url + 'img/og.jpg', telephone: cfg.phone, email: cfg.email, foundingDate: '2012-02-07', taxID: cfg.pib,
+    url: cfg.url + lang.path, image: cfg.url + 'img/share.png', telephone: cfg.phone, email: cfg.email, foundingDate: '2012-02-07', taxID: cfg.pib,
     address: { '@type': 'PostalAddress', streetAddress: cfg.street, postalCode: cfg.postcode, addressLocality: cfg.city, addressCountry: 'RS' }, sameAs: [cfg.facebook],
     location: { '@type': 'Place', name: `LOG Transporter, ${t.prod}`, geo: { '@type': 'GeoCoordinates', latitude: +cfg.production.lat, longitude: +cfg.production.lng } },
   };
@@ -53,7 +53,12 @@ ${langs.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${cfg.url}$
 <meta property="og:title" content="${esc(t.title)}">
 <meta property="og:description" content="${esc(t.desc)}">
 <meta property="og:url" content="${cfg.url}${lang.path}">
-<meta property="og:image" content="${cfg.url}img/og.jpg">
+<meta property="og:image" content="${cfg.url}img/share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LOG Transporter Leskovac">
+<meta property="og:site_name" content="LOG Transporter Leskovac">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${up}favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${up}assets/style.css?v=${v}">

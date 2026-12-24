@@ -41,7 +41,7 @@ for (const f of await readdir('photos')) {
   }
   images[name] = { width, height, widths };
 }
-await sharp('photos/crane-lift.jpg').resize(1200, 630).jpeg({ quality: 82 }).toFile(`${OUT}/img/og.jpg`);
+await copyFile('src/share.png', `${OUT}/img/share.png`); // link preview in WhatsApp, Viber, Facebook
 
 let fontCss = '';
 for (const pkg of ['sofia-sans', 'sofia-sans-extra-condensed']) {

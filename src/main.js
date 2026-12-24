@@ -22,6 +22,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && langs.op
 
 /* Opening sequence: each scroll or swipe down plays one whole step, and further ones wait until it ends.
    Scrolling up, a key press or a click hands control back at once. */
+const CUT_MS = 7000, STACK_MS = 2800; // how long sawing and stacking take
 let glide = null, restUntil = 0;
 const calcTop = () => $('#calc').getBoundingClientRect().top + scrollY - top.offsetHeight;
 const release = () => { glide?.abort(); glide = null; };
@@ -41,14 +42,14 @@ function glideTo(to, total, done) {
   requestAnimationFrame(step);
 }
 // Returns true when the page handles this downward scroll itself.
-function advance() {
+function advance(done) {
   if (glide || performance.now() < restUntil) return true;
   const range = hero.offsetHeight - innerHeight;
-  const stops = [[0, 0, 0], [range * 0.69, 3400], [range, 2000], [calcTop(), 900]];
+  const stops = [[0, 0, 0], [range * 0.69, CUT_MS], [range, STACK_MS], [calcTop(), 900]];
   const n = stops.findIndex(([y], i) => i && y > scrollY + 4);
   if (n < 0) return false;
   const part = (stops[n][0] - scrollY) / (stops[n][0] - stops[n - 1][0]);
-  glideTo(stops[n][0], Math.max(600, stops[n][1] * part));
+  glideTo(stops[n][0], Math.max(600, stops[n][1] * part), done);
   return true;
 }
 addEventListener('wheel', (e) => {
@@ -67,7 +68,8 @@ document.addEventListener('click', release, true);
 $('.say0 .btn').addEventListener('click', (e) => {
   if (!guided()) return;
   e.preventDefault();
-  glideTo(calcTop(), 7500 * (calcTop() - scrollY) / hero.offsetHeight, () => history.pushState(null, '', '#calc'));
+  const next = () => { restUntil = 0; if (scrollY < calcTop() - 4) advance(next); else history.pushState(null, '', '#calc'); };
+  next();
 });
 
 /* Services: a stack of planks, one pulled open at a time */

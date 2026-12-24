@@ -22,7 +22,8 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && langs.op
 
 /* Opening sequence: each scroll or swipe down plays one whole step, and further ones wait until it ends.
    Scrolling up, a key press or a click hands control back at once. */
-const CUT_MS = 4000, STACK_MS = 1600; // how long sawing and stacking take
+const PACE = matchMedia('(hover: hover) and (pointer: fine)').matches ? 1.4 : 1; // computers play it 40% faster than phones
+const CUT_MS = 4000 / PACE, STACK_MS = 1600 / PACE, LEAVE_MS = 900 / PACE; // how long sawing and stacking take
 let glide = null, restUntil = 0;
 const calcTop = () => $('#calc').getBoundingClientRect().top + scrollY - top.offsetHeight;
 const release = () => { glide?.abort(); glide = null; };
@@ -37,7 +38,7 @@ function glideTo(to, total, done) {
     const t = Math.min(1, (ms - t0) / total);
     const y = t < a ? t * t / (2 * a) : t > 1 - a ? 1 - a - (1 - t) ** 2 / (2 * a) : t - a / 2;
     scrollTo({ top: from + (to - from) * y / (1 - a), behavior: 'instant' });
-    if (t < 1) requestAnimationFrame(step); else { glide = null; restUntil = performance.now() + 450; done?.(); }
+    if (t < 1) requestAnimationFrame(step); else { glide = null; restUntil = performance.now() + 450 / PACE; done?.(); }
   };
   requestAnimationFrame(step);
 }
@@ -45,7 +46,7 @@ function glideTo(to, total, done) {
 function advance(done) {
   if (glide || performance.now() < restUntil) return true;
   const range = hero.offsetHeight - innerHeight;
-  const stops = [[0, 0, 0], [range * 0.69, CUT_MS], [range, STACK_MS], [calcTop(), 900]];
+  const stops = [[0, 0, 0], [range * 0.69, CUT_MS], [range, STACK_MS], [calcTop(), LEAVE_MS]];
   const n = stops.findIndex(([y], i) => i && y > scrollY + 4);
   if (n < 0) return false;
   const part = (stops[n][0] - scrollY) / (stops[n][0] - stops[n - 1][0]);

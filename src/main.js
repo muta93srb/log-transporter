@@ -121,13 +121,19 @@ update();
 
 /* Photo viewer */
 const box = $('.box'), shots = $$('.wall a'); let at = 0;
-const show = (i) => { at = (i + shots.length) % shots.length; const im = $('img', box); im.src = shots[at].href; im.alt = $('img', shots[at]).alt; };
-shots.forEach((a, i) => a.addEventListener('click', (e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); show(i); box.showModal(); }));
+const stop = () => { const v = $('video', box); v.pause(); if (v.hasAttribute('src')) { v.removeAttribute('src'); v.load(); } }; // also ends the download
+const show = (i) => { at = (i + shots.length) % shots.length; const im = $('img', box), vid = $('video', box), a = shots[at], thumb = $('img', a), clip = a.classList.contains('clip');
+  im.hidden = clip; vid.hidden = !clip; stop();
+  if (clip) { vid.poster = thumb.currentSrc || thumb.src; vid.setAttribute('aria-label', thumb.alt); vid.src = a.href; vid.play().catch(() => {}); }
+  else { im.src = a.href; im.alt = thumb.alt; }
+};
+box.addEventListener('close', () => stop());
+shots.forEach((a, i) => a.addEventListener('click', (e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); box.showModal(); show(i); }));
 $('.x', box).addEventListener('click', () => box.close());
 $('.pv', box).addEventListener('click', () => show(at - 1));
 $('.nx', box).addEventListener('click', () => show(at + 1));
 box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
-box.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
+box.addEventListener('keydown', (e) => { if (e.target.tagName === 'VIDEO') return; if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
 
 /* 3D: loaded after the text is on screen; the photo stays if WebGL is missing */
 const near = (el, cb) => new IntersectionObserver((es) => cb(es.at(-1).isIntersecting), { rootMargin: '150px' }).observe(el);

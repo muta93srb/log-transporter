@@ -1,5 +1,5 @@
 // Builds the static site into docs/ (served by GitHub Pages).
-import { readFile, writeFile, mkdir, rm, readdir, copyFile, stat } from 'node:fs/promises';
+import { cp, readFile, writeFile, mkdir, rm, readdir, copyFile, stat } from 'node:fs/promises';
 import { build } from 'esbuild';
 import sharp from 'sharp';
 import { siWhatsapp, siViber, siFacebook } from 'simple-icons';
@@ -41,6 +41,7 @@ for (const f of await readdir('photos')) {
   }
   images[name] = { width, height, widths };
 }
+await cp('videos', `${OUT}/video`, { recursive: true }); // each clip's cover is the photo with the same name
 await copyFile('src/share.png', `${OUT}/img/share.png`); // link preview in WhatsApp, Viber, Facebook
 
 let fontCss = '';

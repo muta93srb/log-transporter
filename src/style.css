@@ -133,6 +133,12 @@ footer svg{width:5rem}
 
 .box{border:0;padding:0;background:none;max-width:none;max-height:none;width:100vw;height:100dvh;overflow:hidden}
 .box[open]{display:grid;place-items:center}.box::backdrop{background:#061f1bf2}
+.wall .clip{position:relative}
+.clip::before,.clip::after{content:'';position:absolute;z-index:1;left:50%;top:50%;translate:-50% -50%;pointer-events:none}
+.clip::before{width:4rem;height:4rem;border-radius:50%;background:var(--sap);transition:scale .3s}.clip:hover::before{scale:1.1}
+.clip::after{width:1.3rem;height:1.5rem;margin-left:.15rem;background:var(--bark);clip-path:polygon(0 0,100% 50%,0 100%)}
+.box video{max-height:88dvh;max-width:94vw;grid-area:1/1;background:#000}
+.box [hidden]{display:none}
 .box img{max-width:94vw;max-height:88dvh;object-fit:contain;grid-area:1/1}
 .box button{position:absolute;width:52px;height:52px;border:0;border-radius:3px;background:var(--sap);color:var(--bark);font:700 2rem/1 var(--text)}
 .x{right:1rem;top:1rem}.pv{left:1rem;top:calc(50% - 26px)}.nx{right:1rem;top:calc(50% - 26px)}

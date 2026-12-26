@@ -29,7 +29,7 @@ export function page({ t, lang, langs, cfg, images, logo, icons, v }) {
       <li><a href="${links.email}">${icon('email')}<span>${t.email}</span></a></li>
     </ul>`;
   const services = [['sawing', t.v1, t.v1p, t.a_saw], ['crane-grab', t.v2, t.v2p, t.a_crane], ['stacks', t.v3, t.v3p, t.a_board], ['firewood-crates', t.v4, t.v4p, t.a_fire]];
-  const gallery = [['crane-lift', t.a_crane], ['mill-panel', t.a_mill], ['logs-sun', t.a_log], ['firewood-yard', t.a_fire], ['planks', t.a_board], ['mill-beam', t.a_mill], ['log-face', t.a_log], ['log-forklift', t.a_fork], ['boards-tall', t.a_board], ['load', t.a_log], ['firewood-packing', t.a_fire], ['forklift', t.a_fork], ['slabs', t.a_board], ['chainsaw', t.a_chain], ['firewood-pair', t.a_fire], ['crane-yard', t.a_crane], ['crane-tall', t.a_crane], ['board-tape', t.a_tape], ['yard', t.a_log], ['firewood-pile', t.a_fire], ['truck', t.a_crane], ['logs-ends', t.a_log], ['firewood-shed', t.a_fire]];
+  const gallery = [['crane-lift', t.a_crane], ['video-log', t.a_mill], ['mill-panel', t.a_mill], ['logs-sun', t.a_log], ['firewood-yard', t.a_fire], ['planks', t.a_board], ['mill-beam', t.a_mill], ['log-face', t.a_log], ['video-plank', t.a_mill], ['log-forklift', t.a_fork], ['boards-tall', t.a_board], ['load', t.a_log], ['firewood-packing', t.a_fire], ['video-chainsaw', t.a_cut], ['forklift', t.a_fork], ['slabs', t.a_board], ['chainsaw', t.a_chain], ['firewood-pair', t.a_fire], ['video-face', t.a_mill], ['crane-yard', t.a_crane], ['crane-tall', t.a_crane], ['board-tape', t.a_tape], ['yard', t.a_log], ['video-beam', t.a_mill], ['firewood-pile', t.a_fire], ['truck', t.a_crane], ['logs-ends', t.a_log], ['firewood-shed', t.a_fire]];
   const presets = [['p_beam', 14, 14, 4], ['p_plank', 5, 20, 4], ['p_board', 2.4, 15, 4], ['p_batten', 3, 5, 4]];
   const field = (id, label, unit, min, max, step, val) => `<div class="field"><label for="${id}">${label}</label><input type="range" id="${id}-r" min="${min}" max="${max}" step="${step}" value="${val}" aria-label="${esc(label)}"><span class="num"><input type="number" inputmode="decimal" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}">${unit ? `<span>${unit}</span>` : ''}</span></div>`;
   const ld = {
@@ -134,7 +134,7 @@ ${langs.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${cfg.url}$
     <h2>${t.g_h}</h2>
     <p>${t.g_p}</p>
     <div class="wall">
-      ${gallery.map(([n, alt]) => { const r = images[n].width / images[n].height; return `<a href="${up}img/${n}-${images[n].widths.at(-1)}.webp" style="--r:${r.toFixed(3)}">${img(n, alt, '(min-width: 900px) 33vw, 100vw')}</a>`; }).join('\n      ')}
+      ${gallery.map(([n, alt]) => { const r = images[n].width / images[n].height; const clip = n.startsWith('video-'); return `<a href="${up}${clip ? `video/${n}.mp4` : `img/${n}-${images[n].widths.at(-1)}.webp`}"${clip ? ' class="clip"' : ''} style="--r:${r.toFixed(3)}">${img(n, clip ? `${t.video}: ${alt}` : alt, '(min-width: 900px) 33vw, 100vw')}</a>`; }).join('\n      ')}
     </div>
   </section>
 
@@ -157,7 +157,7 @@ ${langs.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${cfg.url}$
 </main>
 <footer>${logo}<p>${cfg.owner}<br>PIB ${cfg.pib}, MB ${cfg.mb}</p></footer>
 ${quick('bar')}
-<dialog class="box" aria-label="${esc(t.n_gal)}"><img alt=""><button type="button" class="x" aria-label="${esc(t.close)}">&times;</button><button type="button" class="pv" aria-label="${esc(t.prev)}">&#8249;</button><button type="button" class="nx" aria-label="${esc(t.next)}">&#8250;</button></dialog>
+<dialog class="box" aria-label="${esc(t.n_gal)}"><img alt=""><video controls muted loop playsinline hidden></video><button type="button" class="x" autofocus aria-label="${esc(t.close)}">&times;</button><button type="button" class="pv" aria-label="${esc(t.prev)}">&#8249;</button><button type="button" class="nx" aria-label="${esc(t.next)}">&#8250;</button></dialog>
 </body>
 </html>
 `;

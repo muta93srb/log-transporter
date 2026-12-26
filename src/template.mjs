@@ -28,8 +28,8 @@ export function page({ t, lang, langs, cfg, images, logo, icons, v }) {
       <li><a href="${links.sms}">${icon('sms')}<span>${t.sms}</span></a></li>
       <li><a href="${links.email}">${icon('email')}<span>${t.email}</span></a></li>
     </ul>`;
-  const services = [['sawing', t.v1, t.v1p, t.a_saw], ['crane-grab', t.v2, t.v2p, t.a_crane], ['stacks', t.v3, t.v3p, t.a_board], ['logs-ends', t.v4, t.v4p, t.a_log]];
-  const gallery = [['crane-lift', t.a_crane], ['logs-sun', t.a_log], ['planks', t.a_board], ['log-face', t.a_log], ['load', t.a_log], ['forklift', t.a_fork], ['chainsaw', t.a_chain], ['crane-yard', t.a_crane], ['crane-tall', t.a_crane], ['yard', t.a_log], ['truck', t.a_crane], ['log-red', t.a_log]];
+  const services = [['sawing', t.v1, t.v1p, t.a_saw], ['crane-grab', t.v2, t.v2p, t.a_crane], ['stacks', t.v3, t.v3p, t.a_board], ['firewood-crates', t.v4, t.v4p, t.a_fire]];
+  const gallery = [['crane-lift', t.a_crane], ['mill-panel', t.a_mill], ['logs-sun', t.a_log], ['firewood-yard', t.a_fire], ['planks', t.a_board], ['mill-beam', t.a_mill], ['log-face', t.a_log], ['log-forklift', t.a_fork], ['boards-tall', t.a_board], ['load', t.a_log], ['firewood-packing', t.a_fire], ['forklift', t.a_fork], ['slabs', t.a_board], ['chainsaw', t.a_chain], ['firewood-pair', t.a_fire], ['crane-yard', t.a_crane], ['crane-tall', t.a_crane], ['board-tape', t.a_tape], ['yard', t.a_log], ['firewood-pile', t.a_fire], ['truck', t.a_crane], ['logs-ends', t.a_log], ['firewood-shed', t.a_fire]];
   const presets = [['p_beam', 14, 14, 4], ['p_plank', 5, 20, 4], ['p_board', 2.4, 15, 4], ['p_batten', 3, 5, 4]];
   const field = (id, label, unit, min, max, step, val) => `<div class="field"><label for="${id}">${label}</label><input type="range" id="${id}-r" min="${min}" max="${max}" step="${step}" value="${val}" aria-label="${esc(label)}"><span class="num"><input type="number" inputmode="decimal" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}">${unit ? `<span>${unit}</span>` : ''}</span></div>`;
   const ld = {
@@ -126,7 +126,7 @@ ${langs.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${cfg.url}$
   </section>
 
   <section class="about">
-    ${img('stack-man', t.a_man, '(min-width: 900px) 55vw, 100vw')}
+    ${img('boards-gold', t.a_board, '(min-width: 900px) 55vw, 100vw')}
     <div><h2>${t.b_h}</h2><p>${t.b_p}</p></div>
   </section>
 

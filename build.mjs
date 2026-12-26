@@ -81,4 +81,6 @@ for (const lang of LANGS) {
 await writeFile(`${OUT}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${LANGS.map((l) => `<url><loc>${cfg.url}${l.path}</loc></url>`).join('\n')}\n</urlset>\n`);
 await writeFile(`${OUT}/robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${cfg.url}sitemap.xml\n`);
 await writeFile(`${OUT}/.nojekyll`, '');
+const host = new URL(cfg.url).hostname;
+if (!host.endsWith('github.io')) await writeFile(`${OUT}/CNAME`, `${host}\n`); // custom domain for GitHub Pages
 console.log(`Built ${LANGS.length} languages, ${Object.keys(images).length} photos -> ${OUT}/`);

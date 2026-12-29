@@ -12,7 +12,7 @@ export function page({ t, lang, langs, cfg, images, logo, icons, v }) {
     const m = images[name];
     return `<img src="${up}img/${name}-${m.widths.at(-1)}.webp" srcset="${m.widths.map((w) => `${up}img/${name}-${w}.webp ${w}w`).join(', ')}" sizes="${sizes}" width="${m.width}" height="${m.height}" alt="${esc(alt)}" ${extra}>`;
   };
-  const sr = lang.code.startsWith('sr');
+  const sr = lang.code.startsWith('sr'); // <html lang> is plain "sr": Chrome ignores "sr-Latn" and guesses Bosnian or Croatian
   const phone = sr ? cfg.phoneLocal : cfg.phoneIntl;
   const num = cfg.phone.slice(1);
   const links = {
@@ -39,7 +39,7 @@ export function page({ t, lang, langs, cfg, images, logo, icons, v }) {
     location: { '@type': 'Place', name: `LOG Transporter, ${t.prod}`, geo: { '@type': 'GeoCoordinates', latitude: +cfg.production.lat, longitude: +cfg.production.lng } },
   };
   return `<!doctype html>
-<html lang="${lang.code}">
+<html lang="${sr ? 'sr' : lang.code}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
